@@ -1,0 +1,28 @@
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3xs);
+  font-size: var(--step--1);
+  font-weight: 600;
+  padding: var(--space-3xs) var(--space-2xs);
+  border-radius: var(--radius);
+  border: var(--border);
+  background: var(--surface);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--ink-3);
+}
+
+.status-demo .status-dot {
+  background: var(--accent);
+}
+
+.status-live .status-dot {
+  background: var(--success);
+}

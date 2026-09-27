@@ -1,0 +1,58 @@
+.about-grid {
+  display: grid;
+  gap: var(--space-s);
+  align-items: start;
+}
+
+@media (min-width: 48rem) {
+  .about-grid {
+    grid-template-columns: 1.1fr 1fr;
+    gap: var(--space-m);
+  }
+}
+
+.about-card {
+  padding: var(--space-m);
+  display: grid;
+  gap: var(--space-s);
+  align-content: start;
+}
+
+.about-card h2 {
+  font-size: var(--step-1);
+}
+
+.about-card p {
+  color: var(--ink-2);
+}
+
+.values-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.values-list li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-xs);
+  padding: var(--space-xs) 0;
+  border-top: 1px solid var(--line-soft);
+  font-weight: 500;
+}
+
+.values-list li:last-child {
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.values-num {
+  font-size: var(--step--1);
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.about-cta {
+  justify-self: start;
+}

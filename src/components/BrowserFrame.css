@@ -1,0 +1,189 @@
+.browser {
+  background: var(--surface);
+  border: var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-ambient);
+}
+
+.browser-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-s);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.browser-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.browser-dots i {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.browser-dots i:first-child {
+  background: #3a3a42;
+}
+
+.browser-url {
+  flex: 1;
+  font-size: var(--step--1);
+  color: var(--ink-3);
+  background: var(--base);
+  border: 1px solid var(--line-soft);
+  border-radius: calc(var(--radius) - 4px);
+  padding: var(--space-3xs) var(--space-xs);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.browser-stage {
+  position: relative;
+  padding: var(--space-xs);
+}
+
+/* Stacked crossfade slides — continuity transition between previews. */
+.browser-slide {
+  opacity: 0;
+  transform: scale(0.985);
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+  pointer-events: none;
+}
+
+.browser-slide:not(.active) {
+  position: absolute;
+  inset: var(--space-xs);
+}
+
+.browser-slide.active {
+  position: relative;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.browser-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  padding: var(--space-2xs) var(--space-s) var(--space-xs);
+}
+
+.browser-dots-nav {
+  display: flex;
+  gap: var(--space-2xs);
+}
+
+.browser-dot {
+  width: 1.75rem;
+  height: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+
+.browser-dot::after {
+  content: "";
+  width: 100%;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--line);
+  transition: background var(--dur-fast) var(--ease-standard);
+}
+
+.browser-dot:hover::after {
+  background: var(--ink-3);
+}
+
+.browser-dot.active::after {
+  background: var(--accent);
+}
+
+.browser-arrows {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+.browser-arrow {
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: var(--border);
+  border-radius: var(--radius);
+  color: var(--ink-2);
+  cursor: pointer;
+  font-size: var(--step-0);
+  transition:
+    color var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard),
+    background var(--dur-fast) var(--ease-standard);
+}
+
+.browser-arrow:hover {
+  color: var(--ink);
+  border-color: var(--ink-3);
+  background: var(--surface-raised);
+}
+
+.browser-arrow:active {
+  transform: translateY(1px);
+}
+
+.browser-count {
+  font-size: var(--step--1);
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+  min-width: 2.5rem;
+  text-align: center;
+}
+
+.browser-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-s) var(--space-s);
+  text-decoration: none;
+  border-top: 1px solid var(--line-soft);
+  margin-top: var(--space-2xs);
+}
+
+.browser-caption strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--step-0);
+  color: var(--ink);
+}
+
+.browser-caption-cat {
+  font-size: var(--step--1);
+  color: var(--ink-3);
+}
+
+.browser-caption-link {
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--accent-ink);
+  white-space: nowrap;
+}
+
+.browser-caption:hover .browser-caption-link {
+  color: var(--ink);
+}

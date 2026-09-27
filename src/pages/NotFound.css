@@ -1,0 +1,17 @@
+.not-found {
+  display: grid;
+  gap: var(--space-xs);
+  align-content: start;
+  max-width: var(--measure-narrow);
+}
+
+.not-found h1 {
+  font-size: var(--step-4);
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+}

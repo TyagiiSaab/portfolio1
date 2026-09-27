@@ -1,0 +1,68 @@
+.page {
+  padding-top: var(--space-2xl);
+  padding-bottom: var(--space-2xl);
+}
+
+@media (min-width: 48rem) {
+  .page {
+    padding-top: var(--space-3xl);
+    padding-bottom: var(--space-3xl);
+  }
+}
+
+.page-head {
+  display: grid;
+  gap: var(--space-xs);
+  max-width: 44rem;
+  margin-bottom: var(--space-m);
+}
+
+.page-head h1 {
+  font-size: var(--step-4);
+}
+
+@media (min-width: 48rem) {
+  .page-head h1 {
+    font-size: var(--step-5);
+  }
+}
+
+/* ---------- category filter ---------- */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs);
+  margin-bottom: var(--space-m);
+}
+
+.filter {
+  font-family: var(--font-text);
+  font-size: var(--step--1);
+  font-weight: 600;
+  padding: var(--space-2xs) var(--space-s);
+  border-radius: var(--radius);
+  border: var(--border);
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition:
+    background var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard);
+}
+
+.filter:hover {
+  color: var(--ink);
+  border-color: var(--ink-3);
+}
+
+.filter.active {
+  background: var(--accent-wash);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.filter:active {
+  transform: translateY(1px);
+}
