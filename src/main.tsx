@@ -18,9 +18,13 @@ import "./pages/Contact.css";
 import "./pages/NotFound.css";
 import App from "./App.tsx";
 
+// GitHub Pages serves this app at /portfolio1/, so the router needs
+// the same basename in production. Keep "/" for local dev.
+const basename = import.meta.env.DEV ? "/" : "/portfolio1";
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
       <App />
     </BrowserRouter>
   </StrictMode>,

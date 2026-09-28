@@ -60,7 +60,7 @@
   font-size: var(--step--1);
   font-weight: 800;
   letter-spacing: 0.08em;
-  color: var(--accent);
+  color: var(--ink-3);
 }
 
 .case-block p {
