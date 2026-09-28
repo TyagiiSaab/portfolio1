@@ -48,7 +48,7 @@
   display: grid;
   gap: 2px;
   padding: var(--space-xs) var(--space-s);
-  background: rgba(11, 11, 13, 0.82);
+  background: var(--shot-scrim);
   border-top: 1px solid var(--line-soft);
   text-align: left;
 }
@@ -63,4 +63,9 @@
 .shot-note {
   font-size: var(--step--1);
   color: var(--ink-3);
+}
+
+[data-theme="light"] .shot-letter {
+  color: #e4e4e0;
+  -webkit-text-stroke: 1px #d6d6d1;
 }

@@ -18,9 +18,10 @@ import "./pages/Contact.css";
 import "./pages/NotFound.css";
 import App from "./App.tsx";
 
-// GitHub Pages serves this app at /portfolio1/, so the router needs
-// the same basename in production. Keep "/" for local dev.
-const basename = import.meta.env.DEV ? "/" : "/portfolio1";
+// The app is served from a sub-path (see `base` in vite.config.ts),
+// so the router needs the same basename in dev and production.
+const basename =
+  import.meta.env.BASE_URL.replace(/\/+$/, "") || "/";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

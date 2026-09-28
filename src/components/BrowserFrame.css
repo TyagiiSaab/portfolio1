@@ -27,7 +27,7 @@
 }
 
 .browser-dots i:first-child {
-  background: #3a3a42;
+  background: var(--ink-3);
 }
 
 .browser-url {

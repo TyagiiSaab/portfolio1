@@ -1,8 +1,8 @@
 /* ============================================================
    DESIGN TOKENS — single source of truth
-   Direction: "Restrained Dark Studio"
-   Base #0B0B0D / surface #141417 / ink #F5F5F5 /
-   muted #A1A1AA / one electric-blue accent.
+   Dark default ("Restrained Dark Studio") in :root,
+   Notion-inspired light theme under [data-theme="light"].
+   Accent stays one muted blue in both.
    Every spacing / type / color value in components
    must come from this block.
    ============================================================ */
@@ -35,7 +35,7 @@
   --space-2xl: 4.5rem;
   --space-3xl: 6.5rem;
 
-  /* COLOR — ramp, not one-offs. Exactly one accent. */
+  /* COLOR — dark default. Exactly one accent. */
   --base: #0b0b0d;
   --surface: #141417;
   --surface-raised: #1b1b20;
@@ -51,6 +51,10 @@
   --accent-ink: #e8e8ec;
   --accent-wash: rgba(79, 124, 255, 0.1);
   --success: #4ade80;
+  /* Theme-specific surfaces that can't use the ramp directly. */
+  --nav-bg: rgba(11, 11, 13, 0.86);
+  --shot-scrim: rgba(11, 11, 13, 0.82);
+  --success-ring: rgba(74, 222, 128, 0.12);
 
   /* FORM — one radius. Modest, everywhere. */
   --radius: 10px;
@@ -71,4 +75,28 @@
   --measure: 72rem;
   --measure-narrow: 44rem;
   --nav-height: 4.25rem;
+}
+
+/* ---------- light theme: Notion-inspired ---------- */
+
+[data-theme="light"] {
+  --base: #ffffff;
+  --surface: #f7f7f5;
+  --surface-raised: #ffffff;
+  --ink: #191919;
+  --ink-2: #737373;
+  --ink-3: #a3a3a3;
+  --line: #eaeaea;
+  --line-soft: #f0f0ee;
+  --accent: #4169e1;
+  --accent-hover: #3557c9;
+  --accent-active: #2e4eb4;
+  --accent-ink: #737373;
+  --accent-wash: rgba(65, 105, 225, 0.08);
+  --success: #16a34a;
+  --nav-bg: rgba(255, 255, 255, 0.85);
+  --shot-scrim: rgba(255, 255, 255, 0.88);
+  --success-ring: rgba(22, 163, 74, 0.14);
+  --shadow-contact: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-ambient: 0 12px 32px -20px rgba(0, 0, 0, 0.15);
 }

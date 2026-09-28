@@ -7,6 +7,7 @@ export default defineConfig({
   plugins: [react()],
 
   server: {
-    allowedHosts: ['backgrounds-surprise-deaf-placed.trycloudflare.com'],
+    host: true,
+    allowedHosts: [".trycloudflare.com", ".loca.lt"],
   },
 })

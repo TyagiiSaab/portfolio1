@@ -9,6 +9,21 @@
       content="Vashu Tyagi — freelance web developer building modern, responsive websites for businesses. Explore selected work and get in touch."
     />
     <meta name="theme-color" content="#0B0B0D" />
+    <script>
+      /* Set the theme before first paint to avoid a flash. */
+      try {
+        var t = localStorage.getItem("vt-theme");
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia("(prefers-color-scheme: light)").matches
+            ? "light"
+            : "dark";
+        }
+        document.documentElement.dataset.theme = t;
+        document
+          .querySelector('meta[name="theme-color"]')
+          .setAttribute("content", t === "light" ? "#FFFFFF" : "#0B0B0D");
+      } catch (e) {}
+    </script>
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Vashu Tyagi — Freelance Web Developer" />
     <meta
