@@ -35,6 +35,13 @@
   font-size: var(--step-4);
 }
 
+.case-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-2xs);
+}
+
 @media (min-width: 48rem) {
   .case-head h1 {
     font-size: var(--step-5);

@@ -52,6 +52,19 @@ export function CaseStudy() {
           </div>
           <h1>{project.name}</h1>
           <p className="lead">{project.tagline}</p>
+          {project.liveUrl && (
+            <div className="case-head-actions">
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-primary"
+              >
+                Open live demo
+                <span aria-hidden="true"> ↗</span>
+              </a>
+            </div>
+          )}
         </header>
       </Reveal>
 
@@ -124,32 +137,9 @@ export function CaseStudy() {
         </Reveal>
 
         <Reveal>
-          <section className="case-block" aria-labelledby="cs-demo">
-            <h2 id="cs-demo">
-              <span className="case-num">06</span> Live demo
-            </h2>
-            {project.liveUrl ? (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-primary"
-              >
-                Open live demo
-              </a>
-            ) : (
-              <p className="case-note">
-                A public demo link isn&rsquo;t available for this project yet. Ask for a
-                walkthrough — I&rsquo;m happy to show how it works over a call.
-              </p>
-            )}
-          </section>
-        </Reveal>
-
-        <Reveal>
           <section className="card case-enquiry" aria-labelledby="cs-enquiry">
             <h2 id="cs-enquiry">
-              <span className="case-num">07</span> Project enquiry
+              <span className="case-num">06</span> Project enquiry
             </h2>
             <p>
               Want something like this for your business? Tell me about your project and
