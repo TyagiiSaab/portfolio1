@@ -2,9 +2,11 @@
    CENTRAL PROJECT DATA — the single place to edit projects.
    - status: "concept" | "demo" | "live"
      "live" ONLY when a verified public URL exists in liveUrl.
-   - screenshots: replace each `placeholder: true` entry with
-     { src: "/shots/<file>.png", alt: "..." } when real
-     screenshots are available. Never invent screenshots.
+   - screenshots: real captures live in public/shots/ and are
+     produced by `npm run shots` (see scripts/capture.mjs).
+     src is a path relative to the site root, e.g.
+     "shots/restaurant-home.webp" — the base URL is prepended
+     when the image is rendered. Never invent screenshots.
    - features are split into working / visual / planned so the
      site never claims functionality that does not exist.
    ============================================================ */
@@ -14,8 +16,14 @@ export type ProjectStatus = "concept" | "demo" | "live";
 export interface ProjectScreenshot {
   /** "placeholder" renders a clearly labelled placeholder panel. */
   kind: "placeholder" | "image";
+  /**
+   * Path relative to the site root, e.g. "shots/restaurant-home.webp".
+   * The base URL is prepended at render time.
+   */
   src?: string;
   alt: string;
+  /** How the frame is presented. Defaults to a desktop viewport. */
+  device?: "desktop" | "mobile";
 }
 
 export interface Project {
@@ -44,8 +52,12 @@ export const STATUS_LABEL: Record<ProjectStatus, string> = {
   live: "Live demo",
 };
 
-function shot(alt: string): ProjectScreenshot {
-  return { kind: "placeholder", alt };
+function image(
+  src: string,
+  alt: string,
+  device: "desktop" | "mobile" = "desktop",
+): ProjectScreenshot {
+  return { kind: "image", src, alt, device };
 }
 
 export const projects: Project[] = [
@@ -73,9 +85,13 @@ export const projects: Project[] = [
       planned: ["Online table-booking integration"],
     },
     screenshots: [
-      shot("Restaurant website — home page screenshot placeholder"),
-      shot("Restaurant website — menu page screenshot placeholder"),
-      shot("Restaurant website — mobile view screenshot placeholder"),
+      image("shots/restaurant-home.webp", "Restaurant website — home page"),
+      image("shots/restaurant-menu.webp", "Restaurant website — menu section"),
+      image(
+        "shots/restaurant-mobile.webp",
+        "Restaurant website — mobile view",
+        "mobile",
+      ),
     ],
     status: "live",
     liveUrl: "https://tyagiisaab.github.io/restaurant/",
@@ -103,9 +119,9 @@ export const projects: Project[] = [
       planned: ["Online admission enquiry form backend"],
     },
     screenshots: [
-      shot("School website — home page screenshot placeholder"),
-      shot("School website — admissions page screenshot placeholder"),
-      shot("School website — mobile view screenshot placeholder"),
+      image("shots/school-home.webp", "School website — home page"),
+      image("shots/school-academics.webp", "School website — academics page"),
+      image("shots/school-mobile.webp", "School website — mobile view", "mobile"),
     ],
     status: "live",
     liveUrl: "https://tyagiisaab.github.io/web/",
@@ -133,9 +149,9 @@ export const projects: Project[] = [
       planned: ["Online appointment booking integration"],
     },
     screenshots: [
-      shot("Salon website — home page screenshot placeholder"),
-      shot("Salon website — services page screenshot placeholder"),
-      shot("Salon website — mobile view screenshot placeholder"),
+      image("shots/salon-home.webp", "Salon website — home page"),
+      image("shots/salon-services.webp", "Salon website — services section"),
+      image("shots/salon-mobile.webp", "Salon website — mobile view", "mobile"),
     ],
     status: "live",
     liveUrl: "https://tyagiisaab.github.io/salon/",
@@ -163,9 +179,9 @@ export const projects: Project[] = [
       planned: ["Online appointment request system"],
     },
     screenshots: [
-      shot("Clinic website — home page screenshot placeholder"),
-      shot("Clinic website — services page screenshot placeholder"),
-      shot("Clinic website — mobile view screenshot placeholder"),
+      image("shots/clinic-home.webp", "Clinic website — home page"),
+      image("shots/clinic-services.webp", "Clinic website — services page"),
+      image("shots/clinic-mobile.webp", "Clinic website — mobile view", "mobile"),
     ],
     status: "live",
     liveUrl: "https://tyagiisaab.github.io/clinic/",
@@ -193,9 +209,9 @@ export const projects: Project[] = [
       planned: ["Product enquiry form backend"],
     },
     screenshots: [
-      shot("Handloom website — home page screenshot placeholder"),
-      shot("Handloom website — products page screenshot placeholder"),
-      shot("Handloom website — mobile view screenshot placeholder"),
+      image("shots/handloom-home.webp", "Handloom website — home page"),
+      image("shots/handloom-craft.webp", "Handloom website — craft section"),
+      image("shots/handloom-mobile.webp", "Handloom website — mobile view", "mobile"),
     ],
     status: "live",
     liveUrl: "https://tyagiisaab.github.io/handloom/",

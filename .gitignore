@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Screenshot capture — raw PNG masters (finals live in public/shots/)
+shots-raw
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

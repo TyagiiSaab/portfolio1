@@ -65,6 +65,34 @@
   color: var(--ink-3);
 }
 
+/* ---------- mobile shots ----------
+   A phone capture is tall, so it is shown inside a device frame instead
+   of being cropped by the wide 16/10 slot. */
+.shot-mobile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    120% 90% at 50% 0%,
+    var(--surface-raised),
+    var(--surface) 72%
+  );
+}
+
+.phone {
+  height: 94%;
+  aspect-ratio: 9 / 19.5;
+  border-radius: 1.4rem;
+  border: 1px solid var(--line);
+  background: var(--base);
+  overflow: hidden;
+  box-shadow: var(--shadow-ambient);
+}
+
+.phone img {
+  object-position: top;
+}
+
 [data-theme="light"] .shot-letter {
   color: #e4e4e0;
   -webkit-text-stroke: 1px #d6d6d1;
