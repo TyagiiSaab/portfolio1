@@ -40,6 +40,8 @@ export const websiteTypes = [
   "School website",
   "Salon website",
   "Clinic website",
+  "Real estate website",
+  "Gym / fitness website",
   "Handloom / Industry website",
   "Other business website",
   "Website redesign",

@@ -13,11 +13,14 @@ export function Shot({
   projectName,
   letter,
   ratio = "16 / 10",
+  priority = false,
 }: {
   shot: ProjectScreenshot;
   projectName: string;
   letter: string;
   ratio?: string;
+  /** Load immediately — use only for the first image above the fold. */
+  priority?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
   const src = shot.src ? `${import.meta.env.BASE_URL}${shot.src}` : undefined;
@@ -49,7 +52,8 @@ export function Shot({
       src={src}
       srcSet={src2x ? `${src} 1x, ${src2x} 2x` : undefined}
       alt={shot.alt}
-      loading="lazy"
+      loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : "auto"}
       decoding="async"
       onError={() => setFailed(true)}
     />

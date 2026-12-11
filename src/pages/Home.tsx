@@ -4,7 +4,8 @@ import { site } from "../data/site";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { Reveal } from "../components/Reveal";
 import { BrowserFrame } from "../components/BrowserFrame";
-import { ProjectCard } from "../components/ProjectCard";
+import { ProjectDeck } from "../components/ProjectDeck";
+import { Tilt } from "../components/Tilt";
 import "./Home.css";
 
 const services = [
@@ -89,33 +90,37 @@ export function Home() {
           )}
         </div>
         <Reveal delay={200} className="hero-visual">
-          <BrowserFrame />
+          <Tilt max={2.5} glare={false}>
+            <BrowserFrame />
+          </Tilt>
         </Reveal>
       </section>
 
       {/* ---------- SELECTED WORK ---------- */}
       <section className="section" aria-labelledby="selected-work">
-        <div className="container">
-          <Reveal>
-            <div className="section-head">
-              <p className="eyebrow">Selected Work</p>
-              <h2 id="selected-work">Websites for different business needs</h2>
-              <p className="lead">A selection of websites designed for different business needs.</p>
-            </div>
-          </Reveal>
-          <div className="work-grid">
-            {featured.map((p, i) => (
-              <Reveal key={p.id} delay={(i % 2) * 90}>
-                <ProjectCard project={p} />
-              </Reveal>
-            ))}
+        <div className="container featured">
+          <div className="featured-copy">
+            <Reveal>
+              <div className="section-head">
+                <p className="eyebrow">Selected Work</p>
+                <h2 id="selected-work">Websites for different business needs</h2>
+                <p className="lead">
+                  Recent work includes a quiet-luxury property agency and a members&rsquo;
+                  strength club, alongside sites for restaurants, schools, salons, clinics
+                  and a handloom business.
+                </p>
+              </div>
+            </Reveal>
+            <Reveal delay={80}>
+              <div className="featured-actions">
+                <Link to="/projects" className="btn btn-ghost">
+                  View all {projects.length} projects
+                </Link>
+              </div>
+            </Reveal>
           </div>
-          <Reveal>
-            <div className="section-more">
-              <Link to="/projects" className="btn btn-ghost">
-                View all projects
-              </Link>
-            </div>
+          <Reveal delay={120} className="featured-deck">
+            <ProjectDeck projects={featured} />
           </Reveal>
         </div>
       </section>

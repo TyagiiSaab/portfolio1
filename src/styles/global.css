@@ -11,6 +11,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -22,7 +23,7 @@ body {
   line-height: var(--leading-body);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 h1,
@@ -52,7 +53,7 @@ svg {
 
 ::selection {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 /* Visible focus — never suppressed. */
@@ -60,6 +61,19 @@ svg {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 4px;
+}
+
+/* Available to screen readers, hidden visually. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* ---------- layout primitives ---------- */
@@ -144,7 +158,7 @@ svg {
   font-size: var(--step-0);
   font-weight: 600;
   line-height: 1;
-  padding: 0.9rem 1.5rem;
+  padding: var(--space-s) var(--space-m);
   border-radius: var(--radius);
   border: 1px solid transparent;
   cursor: pointer;
@@ -169,7 +183,7 @@ svg {
 
 .btn-primary {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .btn-primary:hover {
@@ -227,7 +241,7 @@ svg {
   top: -4rem;
   z-index: 100;
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   font-weight: 600;
   padding: var(--space-2xs) var(--space-s);
   border-radius: var(--radius);

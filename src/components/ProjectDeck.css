@@ -1,0 +1,187 @@
+/* ---------- stacked project deck ----------
+   Every card sits in the same grid cell. --pos (0 = top) offsets and
+   scales it behind the top card, so cycling the deck is one transition
+   per card and no layout work. */
+
+.deck {
+  position: relative;
+  min-width: 0;
+}
+
+.deck-stage {
+  display: grid;
+  padding-top: 4.5rem;
+}
+
+.deck-card {
+  grid-area: 1 / 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transform-origin: 50% 0%;
+  transform: translateY(calc(var(--pos) * -1.4rem)) scale(calc(1 - var(--pos) * 0.028));
+  opacity: 0;
+  box-shadow: var(--shadow-ambient);
+  transition:
+    transform 560ms var(--ease-out),
+    opacity 320ms var(--ease-out),
+    border-color var(--dur) var(--ease-standard);
+}
+
+/* Entrance: rise from a loose pile into the stack. */
+.deck:not(.is-shown) .deck-card {
+  transform: translateY(1.25rem) scale(0.96);
+}
+
+.deck.is-shown .deck-card {
+  opacity: 1;
+}
+
+.deck-card[data-top="false"] {
+  cursor: pointer;
+  background: var(--surface-raised);
+}
+
+/* Behind cards are solid layers: only their top edge shows, and no
+   cropped screenshot peeks through the stack. */
+.deck-card[data-top="false"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--surface-raised);
+  pointer-events: none;
+}
+
+.deck-card[data-top="true"]:hover {
+  transform: translateY(-0.35rem) scale(1.005);
+  border-color: var(--ink-3);
+}
+
+.deck-card .shot {
+  border: 0;
+  border-bottom: var(--border);
+  border-radius: 0;
+}
+
+.deck-body {
+  display: grid;
+  gap: var(--space-3xs);
+  padding: var(--space-s);
+  align-content: start;
+}
+
+.deck-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2xs);
+}
+
+.deck-meta p {
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.deck-body h3 {
+  font-size: var(--step-2);
+}
+
+.deck-tagline {
+  color: var(--ink-2);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-height: 3.3em;
+}
+
+.deck-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3xs);
+  margin-top: var(--space-3xs);
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+
+/* Stretched link over the top card only. */
+.deck-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+}
+
+.deck-hit:focus-visible {
+  outline-offset: -3px;
+}
+
+/* ---------- controls ---------- */
+
+.deck-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  margin-top: var(--space-m);
+}
+
+.deck-arrows {
+  display: flex;
+  gap: var(--space-2xs);
+}
+
+.deck-arrows button {
+  width: 2.75rem;
+  height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: var(--border);
+  border-radius: 50%;
+  color: var(--ink);
+  font-size: var(--step-0);
+  cursor: pointer;
+  transition:
+    background var(--dur-fast) var(--ease-standard),
+    border-color var(--dur-fast) var(--ease-standard);
+}
+
+.deck-arrows button:hover {
+  background: var(--surface-raised);
+  border-color: var(--ink-3);
+}
+
+.deck-arrows button:active {
+  transform: translateY(1px);
+}
+
+.deck-count {
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+
+.deck-count span {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck-card {
+    transition: none;
+  }
+
+  .deck.is-shown .deck-card {
+    opacity: 1;
+  }
+}

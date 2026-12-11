@@ -174,7 +174,7 @@
   height: 2px;
   border-radius: 2px;
   background: currentColor;
-  transition: transform var(--dur) var(--ease-out), top var(--dur) var(--ease-out);
+  transition: transform var(--dur) var(--ease-out);
 }
 
 .nav-burger span:first-child {
@@ -186,13 +186,11 @@
 }
 
 .nav-burger.open span:first-child {
-  top: calc(50% - 1px);
-  transform: rotate(45deg);
+  transform: translateY(calc(0.4rem - 1px)) rotate(45deg);
 }
 
 .nav-burger.open span:last-child {
-  top: calc(50% - 1px);
-  transform: rotate(-45deg);
+  transform: translateY(calc(-0.4rem + 1px)) rotate(-45deg);
 }
 
 .nav-mobile {

@@ -41,16 +41,24 @@
   --surface-raised: #1b1b20;
   --ink: #f5f5f5;
   --ink-2: #a1a1aa;
-  --ink-3: #6e6e78;
+  --ink-3: #8a8a94;
   --line: #26262c;
   --line-soft: #1d1d22;
   --accent: #4f7cff;
   --accent-hover: #6b93ff;
   --accent-active: #3d68e0;
+  /* Text and icons placed on the accent colour. */
+  --on-accent: #ffffff;
+  /* Pointer highlight used by the 3D tilt on project cards. */
+  --tilt-glare: rgba(255, 255, 255, 0.07);
   /* Soft whitish-grey for eyebrows, links and highlights. */
   --accent-ink: #e8e8ec;
   --accent-wash: rgba(79, 124, 255, 0.1);
   --success: #4ade80;
+  --danger: #fca5a5;
+  /* Oversized watermark letter inside screenshot placeholders. */
+  --shot-letter: #232329;
+  --shot-letter-stroke: #3a3a44;
   /* Theme-specific surfaces that can't use the ramp directly. */
   --nav-bg: rgba(11, 11, 13, 0.86);
   --shot-scrim: rgba(11, 11, 13, 0.82);
@@ -79,24 +87,31 @@
 
 /* ---------- light theme: Notion-inspired ---------- */
 
+/* ---------- light theme: warm paper + burnt orange ---------- */
+
 [data-theme="light"] {
-  --base: #ffffff;
-  --surface: #f7f7f5;
-  --surface-raised: #ffffff;
-  --ink: #191919;
-  --ink-2: #737373;
-  --ink-3: #a3a3a3;
-  --line: #eaeaea;
-  --line-soft: #f0f0ee;
-  --accent: #4169e1;
-  --accent-hover: #3557c9;
-  --accent-active: #2e4eb4;
-  --accent-ink: #737373;
-  --accent-wash: rgba(65, 105, 225, 0.08);
-  --success: #16a34a;
-  --nav-bg: rgba(255, 255, 255, 0.85);
-  --shot-scrim: rgba(255, 255, 255, 0.88);
-  --success-ring: rgba(22, 163, 74, 0.14);
-  --shadow-contact: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shadow-ambient: 0 12px 32px -20px rgba(0, 0, 0, 0.15);
+  --base: #f0eee8;
+  --surface: #f8f6f1;
+  --surface-raised: #faf8f3;
+  --ink: #1d1a15;
+  --ink-2: #56514a;
+  --ink-3: #6d675d;
+  --line: #e1ddd3;
+  --line-soft: #e9e5dc;
+  --accent: #a8532d;
+  --accent-hover: #b95f36;
+  --accent-active: #8f4526;
+  --accent-ink: #8a4423;
+  --accent-wash: rgba(168, 83, 45, 0.1);
+  --on-accent: #fffaf5;
+  --success: #2f7d4f;
+  --danger: #b42318;
+  --tilt-glare: rgba(120, 78, 42, 0.05);
+  --nav-bg: rgba(240, 238, 232, 0.86);
+  --shot-scrim: rgba(240, 238, 232, 0.9);
+  --success-ring: rgba(47, 125, 79, 0.14);
+  --shadow-contact: 0 1px 2px rgba(60, 45, 25, 0.06);
+  --shadow-ambient: 0 14px 34px -22px rgba(60, 45, 25, 0.28);
+  --shot-letter: #e7e2d7;
+  --shot-letter-stroke: #d7d1c3;
 }

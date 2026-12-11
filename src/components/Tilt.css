@@ -1,0 +1,48 @@
+/* ---------- pointer-tracked tilt ----------
+   --tilt-x / --tilt-y are written by Tilt.tsx on rAF.
+   Transform only: never layout properties. */
+
+.tilt {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --glare-x: 50%;
+  --glare-y: 50%;
+  position: relative;
+  border-radius: var(--radius);
+  transform: perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transform-style: preserve-3d;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.tilt:hover {
+  will-change: transform;
+}
+
+.tilt-light {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  background: radial-gradient(
+    18rem circle at var(--glare-x) var(--glare-y),
+    var(--tilt-glare),
+    transparent 62%
+  );
+  transition: opacity var(--dur) var(--ease-standard);
+}
+
+.tilt--glare:hover .tilt-light {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt {
+    transform: none;
+  }
+
+  .tilt-light {
+    display: none;
+  }
+}

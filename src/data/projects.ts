@@ -62,6 +62,87 @@ function image(
 
 export const projects: Project[] = [
   {
+    id: "aurelia-estates",
+    name: "Aurelia Estates",
+    category: "Real estate",
+    tagline: "A quieter kind of luxury for a Mumbai property agency.",
+    description:
+      "A four-page demo for a fictional Mumbai real-estate agency built on a quiet-luxury direction: charcoal and cream, brass accents, an elegant serif display face and slow, restrained motion. Every listing is invented, and the site says so.",
+    objective:
+      "Make high-net-worth buyers, sellers and NRI investors feel the agency deals only in prime Mumbai addresses, then make starting a private conversation effortless.",
+    approach:
+      "A reserved palette and generous whitespace put the residences first. A filterable collection with guide prices and status badges does the selling, while enquiry and WhatsApp calls stay visible on every page.",
+    features: {
+      working: [
+        "Four-page structure: home, residences, the house, contact",
+        "Filterable collection of six residences with a live count",
+        "Enquiry form with inline validation and a demo success state",
+        "Responsive nav with a full-screen mobile menu and Escape to close",
+        "WhatsApp, phone, email, Instagram and map links",
+      ],
+      visual: [
+        "Cormorant Garamond and Inter type pairing",
+        "Property photography under one unifying warm grade",
+        "Scroll reveals with a reduced-motion fallback",
+      ],
+      planned: [
+        "Connect the enquiry form to email or a CRM",
+        "Individual residence detail pages",
+        "Replace the stylised map with a live embed",
+      ],
+    },
+    screenshots: [
+      image("shots/aurelia-home.webp", "Aurelia Estates — home page"),
+      image(
+        "shots/aurelia-projects.webp",
+        "Aurelia Estates — filterable residences collection",
+      ),
+      image("shots/aurelia-mobile.webp", "Aurelia Estates — mobile view", "mobile"),
+    ],
+    status: "live",
+    liveUrl: "https://tyagiisaab.github.io/aurelia-estates/",
+    accentLetter: "A",
+  },
+  {
+    id: "basalt-athletic",
+    name: "Basalt Athletic",
+    category: "Fitness / Sport",
+    tagline: "A members' strength club that sells coaching, not treadmills.",
+    description:
+      "A four-page demo for a fictional members' strength and conditioning club in Lower Parel. Editorial spacing, dense data rows and a single clay accent make it read like a ₹12,500-a-month room, not a gym chain.",
+    objective:
+      "Book trials from Mumbai professionals who train seriously and distrust hype, by making the coaching, the timetable and the price feel exact rather than aspirational.",
+    approach:
+      "Real numbers, a capped-membership story and a weekly timetable replace gym clichés. Every section — hero, programmes, timetable, contact — points at one action: book a trial.",
+    features: {
+      working: [
+        "Four-page structure: home, training, the studio, contact",
+        "Weekly timetable with seven keyboard-operable day tabs",
+        "Five programme sections with session length and cap",
+        "Trial form with inline validation and focus to the first error",
+        "Fixed header that turns solid on scroll, plus a full-screen mobile menu",
+      ],
+      visual: [
+        "Basalt, limestone and clay palette with Archivo and Instrument Serif",
+        "Numbered editorial sections and thin rules",
+        "Desaturated photography under one warm grade",
+      ],
+      planned: [
+        "Connect the trial form to email or a booking system",
+        "Membership payments online",
+        "Replace the drawn map with a live embed",
+      ],
+    },
+    screenshots: [
+      image("shots/basalt-home.webp", "Basalt Athletic — home page"),
+      image("shots/basalt-training.webp", "Basalt Athletic — training programme section"),
+      image("shots/basalt-mobile.webp", "Basalt Athletic — mobile view", "mobile"),
+    ],
+    status: "live",
+    liveUrl: "https://tyagiisaab.github.io/basalt-athletic/",
+    accentLetter: "B",
+  },
+  {
     id: "restaurant",
     name: "Restaurant Website",
     category: "Restaurant / Hospitality",
@@ -224,4 +305,9 @@ export function getProject(id: string): Project | undefined {
 }
 
 /** The four projects featured on the home page. */
-export const featuredIds = ["restaurant", "school", "salon", "clinic"];
+export const featuredIds = [
+  "aurelia-estates",
+  "basalt-athletic",
+  "restaurant",
+  "school",
+];

@@ -50,6 +50,7 @@
 
 /* Stacked crossfade slides — continuity transition between previews. */
 .browser-slide {
+  aspect-ratio: 16 / 10;
   opacity: 0;
   transform: scale(0.985);
   transition:

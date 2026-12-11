@@ -2,10 +2,17 @@ import { Link } from "react-router-dom";
 import type { Project } from "../data/projects";
 import { Shot } from "./Shot";
 import { StatusBadge } from "./StatusBadge";
+import { Tilt } from "./Tilt";
 import "./ProjectCard.css";
 
-export function ProjectCard({ project }: { project: Project }) {
-  return (
+export function ProjectCard({
+  project,
+  tilt = false,
+}: {
+  project: Project;
+  tilt?: boolean;
+}) {
+  const card = (
     <article className="project-card">
       <Link
         to={`/projects/${project.id}`}
@@ -34,4 +41,7 @@ export function ProjectCard({ project }: { project: Project }) {
       </div>
     </article>
   );
+
+  if (!tilt) return card;
+  return <Tilt className="project-card-tilt">{card}</Tilt>;
 }

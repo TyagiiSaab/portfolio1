@@ -3,8 +3,8 @@
  * Capture project screenshots for the portfolio.
  *
  * Loads each URL from the JOBS list below in headless Chromium and writes
- * lossless WebP at 1x and 2x into public/shots/, so the browser can pick the
- * right density and nothing is ever upscaled.
+ * high-quality WebP (q92) at 1x and 2x into public/shots/, so the browser can
+ * pick the right density and nothing is ever upscaled.
  *
  *   npm run shots              capture everything
  *   npm run shots -- --only salon
@@ -40,6 +40,8 @@ const BASE = {
   salon: "https://tyagiisaab.github.io/salon/",
   clinic: "https://tyagiisaab.github.io/clinic/",
   handloom: "https://tyagiisaab.github.io/handloom/",
+  aurelia: "https://tyagiisaab.github.io/aurelia-estates/",
+  basalt: "https://tyagiisaab.github.io/basalt-athletic/",
 };
 
 /**
@@ -71,6 +73,26 @@ const JOBS = [
   { file: "handloom-home", url: BASE.handloom, settle: 3000 },
   { file: "handloom-craft", url: BASE.handloom, scrollY: 1600, settle: 3000 },
   { file: "handloom-mobile", url: BASE.handloom, device: "mobile", settle: 3000 },
+
+  { file: "aurelia-home", url: BASE.aurelia, settle: 1600 },
+  {
+    file: "aurelia-projects",
+    url: `${BASE.aurelia}projects.html`,
+    section: ".section--cream2",
+    align: "start",
+    settle: 1600,
+  },
+  { file: "aurelia-mobile", url: BASE.aurelia, device: "mobile", settle: 1600 },
+
+  { file: "basalt-home", url: BASE.basalt, settle: 1600 },
+  {
+    file: "basalt-training",
+    url: `${BASE.basalt}training.html`,
+    section: "#strength",
+    align: "start",
+    settle: 1600,
+  },
+  { file: "basalt-mobile", url: BASE.basalt, device: "mobile", settle: 1600 },
 ];
 
 /** Scrollbars read as visual noise in a portfolio shot — hide them. */
@@ -116,7 +138,14 @@ async function captureOne(browser, job, dsf) {
     await page.evaluate(() => document.fonts?.ready ?? Promise.resolve());
 
     if (job.section) {
-      await page.locator(job.section).first().scrollIntoViewIfNeeded({ timeout: 10_000 });
+      const target = page.locator(job.section).first();
+      await target.scrollIntoViewIfNeeded({ timeout: 10_000 });
+      if (job.align === "start") {
+        await target.evaluate((el, pad) => {
+          el.scrollIntoView({ block: "start" });
+          window.scrollBy(0, -pad);
+        }, job.scrollPad ?? 88);
+      }
       await page.waitForTimeout(500);
     } else if (job.scrollY) {
       await page.evaluate((y) => window.scrollTo(0, y), job.scrollY);
@@ -146,8 +175,8 @@ async function writeOutputs(job, one, two) {
 
   const onePath = path.join(OUT_DIR, `${stem}.webp`);
   const twoPath = path.join(OUT_DIR, `${stem}@2x.webp`);
-  await sharp(one).webp({ lossless: true }).toFile(onePath);
-  await sharp(two).webp({ lossless: true }).toFile(twoPath);
+  await sharp(one).webp({ quality: 92, effort: 6 }).toFile(onePath);
+  await sharp(two).webp({ quality: 92, effort: 6 }).toFile(twoPath);
 
   return {
     one: (await stat(onePath)).size,

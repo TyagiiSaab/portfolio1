@@ -154,11 +154,7 @@
 }
 
 .form-error {
-  color: #fca5a5;
+  color: var(--danger);
   font-size: var(--step--1);
   font-weight: 500;
-}
-
-[data-theme="light"] .form-error {
-  color: #dc2626;
 }

@@ -5,10 +5,19 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  height: 100%;
   transition:
     transform var(--dur) var(--ease-out),
     border-color var(--dur) var(--ease-standard),
     box-shadow var(--dur) var(--ease-out);
+}
+
+.project-card-tilt {
+  height: 100%;
+}
+
+.project-card-tilt .project-card {
+  height: 100%;
 }
 
 .project-card:hover {

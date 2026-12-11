@@ -8,7 +8,7 @@ import "./Projects.css";
 export function Projects() {
   usePageMeta(
     "Projects — Vashu Tyagi",
-    "Five website projects: restaurant, school, salon, clinic and handloom industry sites. Filter by category and open each case study.",
+    `${projects.length} website projects across real estate, hospitality, education, healthcare and more. Filter by category and open each case study.`,
   );
 
   const categories = useMemo(
@@ -27,8 +27,8 @@ export function Projects() {
           <p className="eyebrow">Projects</p>
           <h1>Work designed around real business needs</h1>
           <p className="lead">
-            Five website projects, each shaped for a different kind of business. Open any
-            project for the full case study.
+            {projects.length} website projects, each shaped for a different kind of
+            business. Open any project for the full case study.
           </p>
         </header>
       </Reveal>
@@ -53,9 +53,13 @@ export function Projects() {
         </div>
       </Reveal>
 
-      <div className="work-grid" aria-live="polite">
+      <h2 className="sr-only">Project list</h2>
+      <p className="sr-only" aria-live="polite">
+        {visible.length} of {projects.length} projects shown.
+      </p>
+      <div className="work-grid">
         {visible.map((p) => (
-          <ProjectCard key={`${active}-${p.id}`} project={p} />
+          <ProjectCard key={`${active}-${p.id}`} project={p} tilt />
         ))}
       </div>
     </div>

@@ -35,8 +35,8 @@
   font-family: var(--font-display);
   font-weight: 800;
   font-size: clamp(4rem, 3rem + 4vw, 6.5rem);
-  color: #232329;
-  -webkit-text-stroke: 1px #3a3a44;
+  color: var(--shot-letter);
+  -webkit-text-stroke: 1px var(--shot-letter-stroke);
   line-height: 1;
   user-select: none;
 }
@@ -91,9 +91,4 @@
 
 .phone img {
   object-position: top;
-}
-
-[data-theme="light"] .shot-letter {
-  color: #e4e4e0;
-  -webkit-text-stroke: 1px #d6d6d1;
 }

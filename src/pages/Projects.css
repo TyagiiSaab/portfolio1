@@ -66,3 +66,26 @@
 .filter:active {
   transform: translateY(1px);
 }
+
+/* On phones the seven categories become one swipeable row instead of
+   five wrapped rows pushing the work below the fold. */
+@media (max-width: 47.99rem) {
+  .filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    margin-inline: calc(-1 * var(--space-s));
+    padding-inline: var(--space-s);
+    scroll-snap-type: x proximity;
+  }
+
+  .filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+}

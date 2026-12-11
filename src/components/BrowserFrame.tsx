@@ -49,15 +49,31 @@ export function BrowserFrame() {
       </div>
 
       <div className="browser-stage">
-        {projects.map((p, i) => (
-          <div
-            key={p.id}
-            className={`browser-slide${i === index ? " active" : ""}`}
-            aria-hidden={i !== index}
-          >
-            <Shot shot={p.screenshots[0]} projectName={p.name} letter={p.accentLetter} />
-          </div>
-        ))}
+        {projects.map((p, i) => {
+          // Only the active preview and its two neighbours mount an image,
+          // so the hero does not fetch every project screenshot up front.
+          const distance = Math.min(
+            Math.abs(i - index),
+            projects.length - Math.abs(i - index),
+          );
+          const near = distance <= 1;
+          return (
+            <div
+              key={p.id}
+              className={`browser-slide${i === index ? " active" : ""}`}
+              aria-hidden={i !== index}
+            >
+              {near && (
+                <Shot
+                  shot={p.screenshots[0]}
+                  projectName={p.name}
+                  letter={p.accentLetter}
+                  priority={i === index}
+                />
+              )}
+            </div>
+          );
+        })}
       </div>
 
       <div className="browser-controls">
