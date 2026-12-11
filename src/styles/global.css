@@ -253,7 +253,10 @@ svg {
   top: var(--space-s);
 }
 
-/* ---------- reduced motion: site must be fully usable ---------- */
+/* ---------- reduced motion ----------
+   Movement is removed, not all feedback: fades, colour and shadow still
+   transition, so the site answers the pointer instead of feeling dead.
+   Transforms, autoplay and scroll-linked motion are switched off. */
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -263,13 +266,21 @@ svg {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transition-property: opacity, color, background-color, border-color, box-shadow !important;
+    transition-duration: 140ms !important;
+    transition-delay: 0ms !important;
   }
 
   .reveal {
-    opacity: 1;
+    transform: none;
+  }
+
+  .reveal.is-visible {
+    transform: none;
+  }
+
+  .browser-slide {
     transform: none;
   }
 }
