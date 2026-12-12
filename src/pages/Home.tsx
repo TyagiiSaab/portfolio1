@@ -1,7 +1,9 @@
+import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { featuredIds, projects } from "../data/projects";
 import { site } from "../data/site";
 import { usePageMeta } from "../hooks/usePageMeta";
+import { useParallax } from "../hooks/useParallax";
 import { Reveal } from "../components/Reveal";
 import { BrowserFrame } from "../components/BrowserFrame";
 import { ProjectDeck } from "../components/ProjectDeck";
@@ -41,11 +43,23 @@ const steps = [
   },
 ];
 
+const marqueeItems = [
+  "Business websites",
+  "Multi-page websites",
+  "Website redesigns",
+  "Landing pages",
+  "Responsive builds",
+  "Performance",
+  "Accessibility",
+];
+
 export function Home() {
   usePageMeta(
     "Vashu Tyagi — Freelance Web Developer",
     "Vashu Tyagi builds modern, responsive websites for businesses. Explore selected work and get in touch.",
   );
+  const parallaxRef = useRef<HTMLDivElement | null>(null);
+  useParallax(parallaxRef, { strength: 0.12, max: 72 });
   const featured = featuredIds
     .map((id) => projects.find((p) => p.id === id))
     .filter((p) => p !== undefined);
@@ -90,11 +104,28 @@ export function Home() {
           )}
         </div>
         <Reveal delay={200} className="hero-visual">
-          <Tilt max={2.5} glare={false}>
-            <BrowserFrame />
-          </Tilt>
+          <div className="hero-parallax" ref={parallaxRef}>
+            <Tilt max={2.5} glare={false}>
+              <BrowserFrame />
+            </Tilt>
+          </div>
         </Reveal>
       </section>
+
+      {/* ---------- SERVICE MARQUEE ---------- */}
+      <div className="marquee" aria-hidden="true">
+        <div className="marquee-track">
+          {[0, 1].map((copy) => (
+            <div className="marquee-half" key={copy}>
+              {marqueeItems.map((item) => (
+                <span className="marquee-item" key={item}>
+                  {item}
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
 
       {/* ---------- SELECTED WORK ---------- */}
       <section className="section" aria-labelledby="selected-work">

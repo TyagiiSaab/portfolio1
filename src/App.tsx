@@ -3,6 +3,7 @@ import { Route, Routes, useLocation } from "react-router-dom";
 import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
 import { BackToTop } from "./components/BackToTop";
+import { ScrollProgress } from "./components/ScrollProgress";
 import { Home } from "./pages/Home";
 import { Projects } from "./pages/Projects";
 import { CaseStudy } from "./pages/CaseStudy";
@@ -20,14 +21,17 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
+
   return (
     <>
       <a href="#main" className="skip-link">
         Skip to content
       </a>
       <ScrollToTop />
+      <ScrollProgress />
       <Navbar />
-      <main id="main">
+      <main id="main" key={pathname} className="page-enter">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/projects" element={<Projects />} />

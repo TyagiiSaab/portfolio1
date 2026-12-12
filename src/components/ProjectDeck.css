@@ -62,6 +62,14 @@
   border-color: var(--ink-3);
 }
 
+.deck-card .shot > img {
+  transition: transform 850ms var(--ease-out);
+}
+
+.deck-card[data-top="true"]:hover .shot > img {
+  transform: scale(1.035);
+}
+
 .deck-card .shot {
   border: 0;
   border-bottom: var(--border);
@@ -182,4 +190,14 @@ html[data-motion="off"] .deck-card {
 
 html[data-motion="off"] .deck.is-shown .deck-card {
   opacity: 1;
+}
+
+/* Keep the stack in place, drop the hover lift and zoom. */
+html[data-motion="off"] .deck-card[data-top="true"]:hover {
+  transform: translateY(calc(var(--pos) * -1.4rem))
+    scale(calc(1 - var(--pos) * 0.028));
+}
+
+html[data-motion="off"] .deck-card[data-top="true"]:hover .shot > img {
+  transform: none;
 }

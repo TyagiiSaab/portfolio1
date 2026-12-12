@@ -171,7 +171,12 @@ svg {
   box-shadow: var(--shadow-contact);
 }
 
-.btn:active {
+/* Buttons lift a touch under the pointer; press drops them back. */
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.btn:active:not(:disabled) {
   transform: translateY(1px) scale(0.99);
 }
 
@@ -188,6 +193,7 @@ svg {
 
 .btn-primary:hover {
   background: var(--accent-hover);
+  box-shadow: var(--shadow-ambient);
 }
 
 .btn-primary:active {
@@ -215,15 +221,14 @@ svg {
 }
 
 /* ---------- scroll reveal ----------
-   Fade in + Slide in (16px) + Stagger via --reveal-delay.
-   Fully inert under prefers-reduced-motion. */
+   Fade in + rise + settle. Staggered via --reveal-delay. */
 
 .reveal {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(28px) scale(0.985);
   transition:
-    opacity var(--dur-slow) var(--ease-out),
-    transform var(--dur-slow) var(--ease-out);
+    opacity 700ms var(--ease-out),
+    transform 700ms var(--ease-out);
   transition-delay: var(--reveal-delay, 0ms);
   will-change: opacity, transform;
 }
@@ -231,6 +236,24 @@ svg {
 .reveal.is-visible {
   opacity: 1;
   transform: none;
+}
+
+/* ---------- page transition ----------
+   Each route fades and rises in, so navigation has a beat. */
+
+.page-enter {
+  animation: page-enter 420ms var(--ease-out) both;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ---------- skip link ---------- */
@@ -280,5 +303,11 @@ html[data-motion="off"] .reveal.is-visible {
 }
 
 html[data-motion="off"] .browser-slide {
+  transform: none;
+}
+
+/* Movement on hover is off too; colour and shadow feedback stays. */
+html[data-motion="off"] .btn:hover:not(:disabled),
+html[data-motion="off"] .btn:active:not(:disabled) {
   transform: none;
 }

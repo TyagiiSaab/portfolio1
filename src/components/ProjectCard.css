@@ -37,6 +37,15 @@
   transition: border-color var(--dur) var(--ease-standard);
 }
 
+/* The screenshot leans in slightly while the card lifts. */
+.project-card-shot .shot > img {
+  transition: transform 850ms var(--ease-out);
+}
+
+.project-card:hover .project-card-shot .shot > img {
+  transform: scale(1.05);
+}
+
 .project-card:hover .project-card-shot .shot {
   border-color: var(--ink-3);
 }
@@ -100,4 +109,14 @@
 
 .project-card-link:hover span {
   transform: translateX(4px);
+}
+
+/* Reduced motion: the card still changes colour, but does not move. */
+html[data-motion="off"] .project-card:hover {
+  transform: none;
+}
+
+html[data-motion="off"] .project-card:hover .shot > img,
+html[data-motion="off"] .project-card-link:hover span {
+  transform: none;
 }
