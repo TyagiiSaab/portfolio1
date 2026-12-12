@@ -37,12 +37,10 @@
   opacity: 1;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .tilt {
-    transform: none;
-  }
+html[data-motion="off"] .tilt {
+  transform: none;
+}
 
-  .tilt-light {
-    display: none;
-  }
+html[data-motion="off"] .tilt-light {
+  display: none;
 }

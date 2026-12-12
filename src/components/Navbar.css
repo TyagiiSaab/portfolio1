@@ -140,9 +140,24 @@
   height: 1.1rem;
 }
 
+/* The motion switch draws attention only while movement is switched off. */
+.motion-toggle.is-off {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.motion-toggle.is-off:hover {
+  border-color: var(--accent-hover);
+  background: var(--accent-wash);
+}
+
 .nav-mobile-theme {
-  margin: 0 var(--space-s) var(--space-s);
+  margin: 0 var(--space-s) var(--space-2xs);
   width: calc(100% - var(--space-l));
+}
+
+.nav-mobile-theme:last-child {
+  margin-bottom: var(--space-s);
 }
 
 /* ---------- mobile ---------- */

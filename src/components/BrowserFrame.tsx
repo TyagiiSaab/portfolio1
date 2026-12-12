@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { projects } from "../data/projects";
+import { useMotionEnabled } from "../hooks/useMotion";
 import { Shot } from "./Shot";
 import "./BrowserFrame.css";
 
@@ -15,19 +16,19 @@ export function BrowserFrame() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const timer = useRef<number | null>(null);
+  const motion = useMotionEnabled();
 
   const go = useCallback((next: number) => {
     setIndex((next + projects.length) % projects.length);
   }, []);
 
   useEffect(() => {
-    if (paused) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (paused || !motion) return;
     timer.current = window.setTimeout(() => go(index + 1), AUTOPLAY_MS);
     return () => {
       if (timer.current) window.clearTimeout(timer.current);
     };
-  }, [index, paused, go]);
+  }, [index, paused, motion, go]);
 
   const active = projects[index];
 

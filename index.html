@@ -23,6 +23,17 @@
           .querySelector('meta[name="theme-color"]')
           .setAttribute("content", t === "light" ? "#FFFFFF" : "#0B0B0D");
       } catch (e) {}
+      /* Resolve the motion preference before first paint, so CSS and the
+         components agree from the first frame. */
+      try {
+        var m = localStorage.getItem("vt-motion");
+        if (m !== "on" && m !== "off") {
+          m = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+            ? "off"
+            : "on";
+        }
+        document.documentElement.dataset.motion = m;
+      } catch (e) {}
     </script>
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Vashu Tyagi — Freelance Web Developer" />

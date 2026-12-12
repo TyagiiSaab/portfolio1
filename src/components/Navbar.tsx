@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { site } from "../data/site";
+import { useMotion } from "../hooks/useMotion";
 import { useTheme } from "../hooks/useTheme";
 import "./Navbar.css";
 
@@ -43,10 +44,28 @@ function MoonIcon() {
   );
 }
 
+function MotionIcon({ off }: { off: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M2 12h4l2.5-6 4.5 12 2.5-6H22" />
+      {off && <path d="M4 20 20 4" />}
+    </svg>
+  );
+}
+
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { theme, toggle } = useTheme();
+  const { motion, setMotion } = useMotion();
   const close = () => setOpen(false);
 
   useEffect(() => {
@@ -94,6 +113,20 @@ export function Navbar() {
           <Link to="/contact" className="btn btn-primary nav-cta">
             Let&rsquo;s Talk
           </Link>
+          <button
+            type="button"
+            className={`theme-toggle motion-toggle${motion ? "" : " is-off"}`}
+            onClick={() => setMotion(!motion)}
+            aria-label={motion ? "Turn animations off" : "Turn animations on"}
+            aria-pressed={motion}
+            title={
+              motion
+                ? "Animations on — click to turn off"
+                : "Animations off — click to turn on"
+            }
+          >
+            <MotionIcon off={!motion} />
+          </button>
           <button
             type="button"
             className="theme-toggle"
@@ -158,6 +191,15 @@ export function Navbar() {
             aria-pressed={theme === "light"}
           >
             {theme === "light" ? "Dark mode" : "Light mode"}
+          </button>
+          <button
+            type="button"
+            tabIndex={open ? 0 : -1}
+            onClick={() => setMotion(!motion)}
+            className="btn btn-ghost nav-mobile-theme"
+            aria-pressed={motion}
+          >
+            Animations: {motion ? "On" : "Off"}
           </button>
         </nav>
       </div>

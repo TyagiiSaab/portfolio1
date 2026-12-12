@@ -1,4 +1,5 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { useMotionEnabled } from "../hooks/useMotion";
 
 interface RevealProps {
   children: ReactNode;
@@ -10,19 +11,17 @@ interface RevealProps {
 
 /**
  * Scroll reveal — Fade in + Slide in (16px) via IntersectionObserver.
- * Renders visible immediately when the observer is unavailable or
- * when the user prefers reduced motion.
+ * Renders visible immediately when the observer is unavailable or when
+ * motion is switched off (system preference or the site switch).
  */
 export function Reveal({ children, delay = 0, as = "div", className = "" }: RevealProps) {
   const ref = useRef<HTMLDivElement | null>(null);
+  const motion = useMotionEnabled();
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (
-      typeof IntersectionObserver === "undefined" ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
+    if (!motion || typeof IntersectionObserver === "undefined") {
       el.classList.add("is-visible");
       return;
     }
@@ -39,7 +38,7 @@ export function Reveal({ children, delay = 0, as = "div", className = "" }: Reve
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [motion]);
 
   const Tag = as as "div";
   return (

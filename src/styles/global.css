@@ -253,34 +253,32 @@ svg {
   top: var(--space-s);
 }
 
-/* ---------- reduced motion ----------
+/* ---------- motion preference ----------
    Movement is removed, not all feedback: fades, colour and shadow still
    transition, so the site answers the pointer instead of feeling dead.
-   Transforms, autoplay and scroll-linked motion are switched off. */
+   Transforms, autoplay and scroll-linked motion are switched off.
+   The attribute is resolved before first paint in index.html and can be
+   overridden by the visitor from the navbar. */
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+html[data-motion="off"] {
+  scroll-behavior: auto;
+}
 
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition-property: opacity, color, background-color, border-color, box-shadow !important;
-    transition-duration: 140ms !important;
-    transition-delay: 0ms !important;
-  }
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation: none !important;
+  transition-property: opacity, color, background-color, border-color, box-shadow !important;
+  transition-duration: 140ms !important;
+  transition-delay: 0ms !important;
+}
 
-  .reveal {
-    transform: none;
-  }
+html[data-motion="off"] .reveal,
+html[data-motion="off"] .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
 
-  .reveal.is-visible {
-    transform: none;
-  }
-
-  .browser-slide {
-    transform: none;
-  }
+html[data-motion="off"] .browser-slide {
+  transform: none;
 }

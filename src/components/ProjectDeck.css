@@ -176,12 +176,10 @@
   font-weight: 600;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .deck-card {
-    transition: none;
-  }
+html[data-motion="off"] .deck-card {
+  transition: none;
+}
 
-  .deck.is-shown .deck-card {
-    opacity: 1;
-  }
+html[data-motion="off"] .deck.is-shown .deck-card {
+  opacity: 1;
 }

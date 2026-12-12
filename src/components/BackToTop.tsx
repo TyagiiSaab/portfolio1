@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { motionAllowed } from "../hooks/useMotion";
 import "./BackToTop.css";
 
 export function BackToTop() {
@@ -18,9 +19,7 @@ export function BackToTop() {
       onClick={() =>
         window.scrollTo({
           top: 0,
-          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-            ? "auto"
-            : "smooth",
+          behavior: motionAllowed() ? "smooth" : "auto",
         })
       }
       aria-label="Back to top"

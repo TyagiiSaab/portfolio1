@@ -42,6 +42,20 @@
   border-radius: 50%;
   background: var(--success);
   box-shadow: 0 0 0 4px var(--success-ring);
+  animation: availability-pulse 3.2s var(--ease-standard) infinite;
+}
+
+/* Quiet "live" signal: the ring expands and fades, the dot stays put. */
+@keyframes availability-pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--success-ring);
+  }
+  70% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
 }
 
 .hero-visual {

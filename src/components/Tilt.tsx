@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from "react";
+import { useMotionEnabled } from "../hooks/useMotion";
 import "./Tilt.css";
 
 interface TiltProps {
@@ -17,13 +18,14 @@ interface TiltProps {
  */
 export function Tilt({ children, className = "", max = 5, glare = true }: TiltProps) {
   const ref = useRef<HTMLDivElement | null>(null);
+  const motion = useMotionEnabled();
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     if (
-      !window.matchMedia("(hover: hover) and (pointer: fine)").matches ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      !motion ||
+      !window.matchMedia("(hover: hover) and (pointer: fine)").matches
     ) {
       return;
     }
@@ -62,7 +64,7 @@ export function Tilt({ children, className = "", max = 5, glare = true }: TiltPr
       el.removeEventListener("pointermove", onMove);
       el.removeEventListener("pointerleave", onLeave);
     };
-  }, [max]);
+  }, [max, motion]);
 
   return (
     <div
